@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "804855736067",
+    "project_id": "cardex-22e9a",
+    "storage_bucket": "cardex-22e9a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:804855736067:android:691b741ba9e5260f33ab36",
+        "android_client_info": {
+          "package_name": "com.example.cargo"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDkDHzYW4r-RUEIXlNUs8Dn7G5jtYb-1WA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

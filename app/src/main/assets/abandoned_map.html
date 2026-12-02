@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <style>
+    html, body, #map { height:100%; width:100%; margin:0; padding:0; background:#101820; }
+    .leaflet-popup-content-wrapper, .leaflet-popup-tip { background:#17232d; color:#f6f7f8; }
+    .leaflet-popup-content { min-width:180px; margin:10px 12px; }
+    .report-photo { width:100%; max-height:105px; object-fit:cover; border-radius:7px; margin-bottom:6px; }
+    .report-title { font-weight:700; margin-bottom:4px; }
+    .report-sub { color:#b9c3cb; font-size:12px; margin-top:3px; }
+    .leaflet-control-attribution { font-size:10px; }
+  </style>
+</head>
+<body>
+<div id="map"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+  const reports = __REPORTS_JSON__ || [];
+  const center = __MAP_CENTER__;
+  const map = L.map('map', { zoomControl: true }).setView(center, reports.length ? 13 : 5);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+  }).addTo(map);
+  reports.forEach((r) => {
+    const marker = L.marker([r.lat, r.lon]).addTo(map);
+    const box = document.createElement('div');
+    if (r.photo) {
+      const img = document.createElement('img');
+      img.className = 'report-photo';
+      img.src = 'data:image/jpeg;base64,' + r.photo;
+      img.alt = 'Miniatura do veículo relatado';
+      box.appendChild(img);
+    }
+    const title = document.createElement('div');
+    title.className = 'report-title';
+    title.textContent = r.carName || (r.brandId ? r.brandId.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()) : 'Veículo não identificado');
+    box.appendChild(title);
+    const description = document.createElement('div');
+    description.className = 'report-sub';
+    description.textContent = r.description || 'Relato de possível abandono';
+    box.appendChild(description);
+    const location = document.createElement('div');
+    location.className = 'report-sub';
+    location.textContent = r.locality || 'Área aproximada';
+    box.appendChild(location);
+    const author = document.createElement('div');
+    author.className = 'report-sub';
+    author.textContent = 'Relato de @' + (r.username || 'usuário') + ' · ' + (r.date || '');
+    box.appendChild(author);
+    const status = document.createElement('div');
+    status.className = 'report-sub';
+    status.textContent = 'Relato comunitário não verificado';
+    box.appendChild(status);
+    marker.bindPopup(box);
+  });
+  if (reports.length > 1) {
+    const bounds = L.latLngBounds(reports.map(r => [r.lat, r.lon]));
+    map.fitBounds(bounds.pad(0.18), { maxZoom: 15 });
+  }
+</script>
+</body>
+</html>
